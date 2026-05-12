@@ -1,0 +1,21 @@
+def moving_average_fixed(data):
+    results = []
+    for i in range(len(data)):
+        # Fidelity Fix: Ensure the start index never goes below 0
+        start_index = max(0, i - 2)
+        window = data[start_index : i + 1]
+        
+        # Fidelity Fix: Guard against empty lists just in case
+        if not window:
+            results.append(0)
+            continue
+            
+        results.append(sum(window) / len(window))
+    return results
+
+# Test cases to validate "High Fidelity"
+prices = [10, 20, 30, 40, 50]
+print(f"Input: {prices}")
+print(f"Output: {moving_average_fixed(prices)}")
+# Expected: [10.0, 15.0, 20.0, 30.0, 40.0] 
+# (10/1, (10+20)/2, (10+20+30)/3, (20+30+40)/3, etc.)
