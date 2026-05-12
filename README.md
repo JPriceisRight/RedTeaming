@@ -1,0 +1,1 @@
+Develop test cases and golden solutions for software engineering tasks where current state-of-the-art models struggle. Your work becomes the bar models are graded against. Other technical vitals include: Helpful, Honest, and Harmless (HHH) framework used in professional AI ranking and debugging.
