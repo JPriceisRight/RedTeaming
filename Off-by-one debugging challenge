@@ -1,0 +1,13 @@
+def moving_average(data):
+    results = []
+    # BUG: The range starts at 0, but the logic inside handles 
+    # the window incorrectly for the first few indices.
+    for i in range(len(data)):
+        # Attempting to grab a 3-element window
+        window = data[i-2 : i+1] 
+        results.append(sum(window) / len(window))
+    return results
+
+# Test Case
+prices = [10, 20, 30, 40, 50]
+print(moving_average(prices))
